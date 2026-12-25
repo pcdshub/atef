@@ -382,7 +382,7 @@ class RunCheck(DesignerDisplay, QWidget):
             uni_icon = self.unicode_icons[r.severity]
             tt += f'{uni_icon}: {r.reason or "-"}<br>'
 
-        label.setToolTip('<p>' + tt.rstrip('<br>') + '</p>')
+        label.setToolTip('<p>' + tt.removesuffix('<br>') + '</p>')
 
     def update_all_icons_tooltips(self) -> None:
         """Convenience method for updating all the icons and tooltips"""
